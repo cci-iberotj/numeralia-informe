@@ -181,7 +181,6 @@ dialog .acciones .principal{background:var(--tinta);color:var(--papel);border-co
 .grupo{margin-top:3.2rem}
 .grupo h3{display:flex;align-items:baseline;gap:1rem;font-weight:600;font-size:1.25rem;letter-spacing:-.01em;padding-bottom:.9rem;border-bottom:2px solid var(--tinta)}
 .grupo h3 span{font-size:.78rem;letter-spacing:.2em;color:var(--rojo);font-weight:700}
-.grupo .aclara{color:var(--tinta-tenue);font-size:.95rem;line-height:1.45;margin:.9rem 0 0;max-width:46em}
 .fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 2rem;align-items:center;padding:1.15rem 0;border-bottom:1px solid #ddd5cd}
 .f-dato{position:relative;font-size:1.08rem;line-height:1.35;max-width:44em}
 .f-dato b{color:var(--rojo);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;margin-right:.35em}
@@ -418,11 +417,6 @@ const ESCENAS = [
   {cap:5, tipo:'capa', capa:'capa-frase', m:'uno', velo:'claro', color:true, dur:3.5},
   {cap:5, tipo:'capa', capa:'capa-logo', dur:4.5},
 ];
-/* Fuera del video: sólo para la Dirección */
-const EXTRA = [
-  {id:'d-nomina', n:'−4.13 %', txt:'en el costo de nómina respecto a 2025', sub:'Lo dejamos fuera del video: en un evento puede sonar a recorte.'},
-  {id:'d-donataria', frase:'Donataria autorizada, asegurada ante el SAT', sub:'Estatutos actualizados y continuidad del régimen fiscal. Fuera del video: suena a trámite.'},
-];
 
 const $ = id => document.getElementById(id);
 const fmt = (v, e) => v.toLocaleString('en-US', {minimumFractionDigits: e.dec || 0, maximumFractionDigits: e.dec || 0}) + (e.suf || '');
@@ -605,7 +599,7 @@ const guardarLocal = () => localStorage.setItem(GUARDA, JSON.stringify(estado));
 const esc = t => String(t).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]);
 const mismo = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const miVoto = id => votos.find(v => v.dato === id && estado.quien && mismo(v.quien, estado.quien)) || {voto: 'pendiente', nota: ''};
-const datoPorId = id => VOTABLES.find(e => e.id === id) || EXTRA.find(e => e.id === id);
+const datoPorId = id => VOTABLES.find(e => e.id === id);
 
 async function rpc(fn, cuerpo){
   const r = await fetch(BASE.url + '/rest/v1/rpc/' + fn, {method: 'POST',
@@ -708,10 +702,6 @@ function pintarResumen(){
   for (let c = 1; c <= 5; c++) {
     html += `<div class="grupo"><h3><span>${pad(c)}</span>${LINEAS[c]}</h3>` + VOTABLES.filter(e => e.cap === c).map(filaHTML).join('') + '</div>';
   }
-  html += `<div class="grupo"><h3><span>+</span>Para la Dirección · fuera del video</h3>
-    <p class="aclara">Dos logros de peso que dejamos fuera de la numeralia a propósito. «Va» quiere decir que sí entran al video.
-    Además: el informe reconoce que no se alcanzó la meta de nuevo ingreso; por eso la numeralia dice «la más alta en 10 años» y no habla de metas.</p>`
-    + EXTRA.map(filaHTML).join('') + '</div>';
   $('lista').innerHTML = html;
 }
 $('lista').addEventListener('click', ev => {
